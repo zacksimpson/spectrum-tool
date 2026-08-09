@@ -244,8 +244,9 @@ private const val METER_MAX_DB = 120f
 private const val METER_PEAK_DB = 80f
 private const val METER_SEGMENT_COUNT = 24
 private const val METER_PEAK_INDEX = 16
-private val METER_BAR_WIDTH_DP = 5f
-private val METER_BAR_GAP_DP = 7f
+// wider bars with a tighter gap, total meter width unchanged from the original 5dp/7dp
+private val METER_BAR_WIDTH_DP = 6.5f
+private val METER_BAR_GAP_DP = 5.43f
 private val METER_BASE_HEIGHT_DP = 17f
 private val METER_MEDIUM_HEIGHT_DP = 20f
 private val METER_PEAK_HEIGHT_DP = 26f
