@@ -1,4 +1,4 @@
-package com.zacksimpson.rta.utils
+package com.zacksimpson.spectrum.utils
 
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp

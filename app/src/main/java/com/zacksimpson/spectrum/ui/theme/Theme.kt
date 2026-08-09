@@ -1,4 +1,4 @@
-package com.zacksimpson.rta.ui.theme
+package com.zacksimpson.spectrum.ui.theme
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api

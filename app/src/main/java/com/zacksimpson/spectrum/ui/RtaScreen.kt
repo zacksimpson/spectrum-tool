@@ -1,4 +1,4 @@
-package com.zacksimpson.rta.ui
+package com.zacksimpson.spectrum.ui
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -56,16 +56,16 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.zacksimpson.rta.R
-import com.zacksimpson.rta.RtaState
-import com.zacksimpson.rta.RtaViewModel
-import com.zacksimpson.rta.data.SineTone
-import com.zacksimpson.rta.data.fractionAtFrequency
-import com.zacksimpson.rta.data.frequencyAtFraction
-import com.zacksimpson.rta.data.noteFor
-import com.zacksimpson.rta.ui.theme.PublicSansThin
-import com.zacksimpson.rta.ui.theme.White
-import com.zacksimpson.rta.utils.n
+import com.zacksimpson.spectrum.R
+import com.zacksimpson.spectrum.RtaState
+import com.zacksimpson.spectrum.RtaViewModel
+import com.zacksimpson.spectrum.data.SineTone
+import com.zacksimpson.spectrum.data.fractionAtFrequency
+import com.zacksimpson.spectrum.data.frequencyAtFraction
+import com.zacksimpson.spectrum.data.noteFor
+import com.zacksimpson.spectrum.ui.theme.PublicSansThin
+import com.zacksimpson.spectrum.ui.theme.White
+import com.zacksimpson.spectrum.utils.n
 import kotlin.math.abs
 import kotlin.math.roundToInt
 

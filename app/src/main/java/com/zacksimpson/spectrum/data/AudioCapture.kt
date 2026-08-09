@@ -1,4 +1,4 @@
-package com.zacksimpson.rta.data
+package com.zacksimpson.spectrum.data
 
 import android.annotation.SuppressLint
 import android.media.AudioFormat

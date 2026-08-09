@@ -1,4 +1,4 @@
-package com.zacksimpson.rta.data
+package com.zacksimpson.spectrum.data
 
 import kotlin.math.ln
 import kotlin.math.roundToInt

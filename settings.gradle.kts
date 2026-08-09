@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "RTA"
+rootProject.name = "Spectrum"
 include(":app")

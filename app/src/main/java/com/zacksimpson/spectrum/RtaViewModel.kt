@@ -1,9 +1,9 @@
-package com.zacksimpson.rta
+package com.zacksimpson.spectrum
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.zacksimpson.rta.data.AudioCapture
-import com.zacksimpson.rta.data.SpectrumAnalyzer
+import com.zacksimpson.spectrum.data.AudioCapture
+import com.zacksimpson.spectrum.data.SpectrumAnalyzer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow

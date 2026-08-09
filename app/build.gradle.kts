@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.zacksimpson.rta"
+    namespace = "com.zacksimpson.spectrum"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.zacksimpson.rta"
+        applicationId = "com.zacksimpson.spectrum"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

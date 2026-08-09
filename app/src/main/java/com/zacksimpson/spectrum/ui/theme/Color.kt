@@ -1,4 +1,4 @@
-package com.zacksimpson.rta.ui.theme
+package com.zacksimpson.spectrum.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

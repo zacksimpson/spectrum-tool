@@ -1,4 +1,4 @@
-package com.zacksimpson.rta.data
+package com.zacksimpson.spectrum.data
 
 import android.media.AudioAttributes
 import android.media.AudioFormat
