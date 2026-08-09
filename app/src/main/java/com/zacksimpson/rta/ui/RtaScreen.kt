@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -37,7 +38,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.input.pointer.pointerInput
@@ -65,6 +68,11 @@ import com.zacksimpson.rta.ui.theme.White
 import com.zacksimpson.rta.utils.n
 import kotlin.math.abs
 import kotlin.math.roundToInt
+
+private const val TOP_BAR_HEIGHT_DP = 48f
+
+// chart sits at 85% of its available height, centered by the surrounding box
+private const val CHART_HEIGHT_FRACTION = 0.85f
 
 @Composable
 fun RtaScreen(viewModel: RtaViewModel = viewModel()) {
@@ -161,6 +169,23 @@ fun RtaScreen(viewModel: RtaViewModel = viewModel()) {
             )
         } else {
             Box(
+                modifier = Modifier.fillMaxWidth().height(n(TOP_BAR_HEIGHT_DP)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = cursorFraction?.let { formatReading(frequencyAtFraction(it.toDouble())) }
+                        ?: error?.uppercase()
+                        ?: when (state) {
+                            RtaState.PermissionRequired -> "20 HZ - 20 KHZ"
+                            RtaState.Live, RtaState.Held -> peakFrequencyHz?.let { formatReading(it) } ?: ""
+                        },
+                    style = MaterialTheme.typography.titleLarge,
+                    color = White,
+                    textAlign = TextAlign.Center,
+                )
+            }
+
+            Box(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
@@ -175,7 +200,7 @@ fun RtaScreen(viewModel: RtaViewModel = viewModel()) {
                         textAlign = TextAlign.Center,
                     )
 
-                    RtaState.Live, RtaState.Held -> Column(Modifier.fillMaxSize()) {
+                    RtaState.Live, RtaState.Held -> Column(Modifier.fillMaxWidth().fillMaxHeight(CHART_HEIGHT_FRACTION)) {
                         SpectrumCurve(
                             values = bands,
                             cursorFraction = cursorFraction,
@@ -186,19 +211,6 @@ fun RtaScreen(viewModel: RtaViewModel = viewModel()) {
                     }
                 }
             }
-
-            Text(
-                text = cursorFraction?.let { formatReading(frequencyAtFraction(it.toDouble())) }
-                    ?: error?.uppercase()
-                    ?: when (state) {
-                        RtaState.PermissionRequired -> "20 HZ - 20 KHZ"
-                        RtaState.Live, RtaState.Held -> peakFrequencyHz?.let { formatReading(it) } ?: ""
-                    },
-                style = MaterialTheme.typography.labelMedium,
-                color = White,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(top = n(24)),
-            )
 
             when (state) {
                 RtaState.PermissionRequired -> BottomActionBar(
@@ -400,16 +412,29 @@ private fun SpectrumCurve(
         },
     ) {
         if (values.isEmpty()) return@Canvas
-        val stepX = size.width / (values.size - 1).coerceAtLeast(1)
-        val path = Path().apply {
-            moveTo(0f, size.height)
-            values.forEachIndexed { index, value ->
-                lineTo(index * stepX, size.height * (1f - value.coerceIn(0f, 1f)))
+        // each bar's fraction range matches its band's true log-frequency range exactly, so bars are equal width
+        val stepX = size.width / values.size
+        val barWidth = (stepX - n(BAR_GAP_DP).toPx()).coerceAtLeast(1f)
+        values.forEachIndexed { index, value ->
+            val barHeight = size.height * value.coerceIn(0f, 1f)
+            val left = index * stepX
+            val cornerRadius = minOf(barWidth / 2f, barHeight / 2f)
+            val path = Path().apply {
+                addRoundRect(
+                    RoundRect(
+                        left = left,
+                        top = size.height - barHeight,
+                        right = left + barWidth,
+                        bottom = size.height,
+                        topLeftCornerRadius = CornerRadius(cornerRadius),
+                        topRightCornerRadius = CornerRadius(cornerRadius),
+                        bottomLeftCornerRadius = CornerRadius.Zero,
+                        bottomRightCornerRadius = CornerRadius.Zero,
+                    ),
+                )
             }
-            lineTo(size.width, size.height)
-            close()
+            drawPath(path, color = White)
         }
-        drawPath(path, color = White)
 
         if (cursorFraction != null) {
             val x = cursorFraction * size.width
@@ -426,6 +451,7 @@ private fun SpectrumCurve(
 private const val CURSOR_LINE_WIDTH_PX = 3f
 private const val FINE_SCRUB_DEAD_ZONE_DP = 40f
 private const val FINE_SCRUB_FALLOFF_DP = 60f
+private const val BAR_GAP_DP = 2f
 
 /** frequency and its axis label, one per tick */
 private val AXIS_MARKS = listOf(
