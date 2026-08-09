@@ -1,6 +1,6 @@
 # Spectrum
 
-A real-time spectrum analyzer for the Light Phone III. Reads the mic and shows what frequencies are actually in the room, laid out like a parametric EQ curve.
+A real-time spectrum analyzer and decibel meter for the Light Phone III. Reads the mic and shows what frequencies are in the room, laid out like a parametric EQ curve.
 
 ## Features
 
