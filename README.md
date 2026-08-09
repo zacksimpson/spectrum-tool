@@ -9,7 +9,7 @@ A real-time spectrum analyzer and decibel meter for the Light Phone III. Reads t
 * Drag along the curve to read the frequency at any point
 * Optional sine tone that plays whatever frequency you're touching
 * Decibel meter (tap the mic icon) for a simple loudness reading
-* Hold the display to freeze a reading
+* Tap HOLD to freeze the current reading, tap RESUME to continue
 
 ## Installing on Light Phone III
 
