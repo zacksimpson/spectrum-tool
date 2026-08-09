@@ -7,9 +7,10 @@ A real-time spectrum analyzer and decibel meter for the Light Phone III. Reads t
 * Live spectrum across the audible range (20 Hz - 20 kHz) on a log frequency axis
 * Peak frequency reading with nearest musical note and cents offset
 * Drag along the curve to read the frequency at any point
-* Optional sine tone that plays whatever frequency you're touching
-* Decibel meter (tap the mic icon) for a simple loudness reading
-* Tap HOLD to freeze the current reading, tap RESUME to continue
+* Slide your finger up or down while dragging to adjust scrubbing speed
+* Play a sine tone matching the selected frequency (speaker icon)
+* Decibel meter for a simple loudness reading (mic icon) 
+* Freeze the current reading at any time (HOLD button)
 
 ## Installing on Light Phone III
 
