@@ -6,20 +6,24 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -119,23 +123,34 @@ fun RtaScreen(viewModel: RtaViewModel = viewModel()) {
     ) {
         if (showDecibelMeter) {
             Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                // fixed width keeps "dB" from drifting as digits change, shifted left for balance
-                Row(
-                    verticalAlignment = Alignment.Bottom,
-                    modifier = Modifier.offset(x = -n(DECIBEL_GROUP_SHIFT_LEFT_DP)),
-                ) {
-                    Box(modifier = Modifier.width(n(DECIBEL_NUMBER_WIDTH_DP)), contentAlignment = Alignment.CenterEnd) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    // fixed width keeps "dB" from drifting as digits change, shifted left for balance
+                    Row(
+                        verticalAlignment = Alignment.Bottom,
+                        modifier = Modifier.offset(x = -n(DECIBEL_GROUP_SHIFT_LEFT_DP)),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .width(n(DECIBEL_NUMBER_WIDTH_DP))
+                                .offset(x = n(DECIBEL_NUMBER_SHIFT_RIGHT_DP)),
+                            contentAlignment = Alignment.CenterEnd,
+                        ) {
+                            Text(
+                                text = decibelsFullScale?.let { formatDecibels(it) } ?: "--",
+                                style = DecibelDisplayStyle,
+                                color = White,
+                            )
+                        }
                         Text(
-                            text = decibelsFullScale?.let { formatDecibels(it) } ?: "--",
-                            style = DecibelDisplayStyle,
+                            text = "dB",
+                            style = MaterialTheme.typography.headlineLarge.copy(fontSize = 36.sp),
                             color = White,
+                            modifier = Modifier.padding(start = n(8), bottom = n(20)),
                         )
                     }
-                    Text(
-                        text = "dB",
-                        style = MaterialTheme.typography.headlineLarge.copy(fontSize = 36.sp),
-                        color = White,
-                        modifier = Modifier.padding(start = n(8), bottom = n(20)),
+                    DecibelLevelMeter(
+                        valueDb = decibelsFullScale?.let { it + DECIBEL_DISPLAY_OFFSET },
+                        modifier = Modifier.fillMaxWidth().padding(top = n(24)),
                     )
                 }
             }
@@ -212,16 +227,68 @@ fun RtaScreen(viewModel: RtaViewModel = viewModel()) {
 private val DecibelDisplayStyle = TextStyle(
     fontFamily = PublicSansThin,
     fontWeight = FontWeight.Thin,
-    fontSize = 140.sp,
+    fontSize = 125.sp,
 )
 private const val DECIBEL_NUMBER_WIDTH_DP = 230f
-private const val DECIBEL_GROUP_SHIFT_LEFT_DP = 30f
+private const val DECIBEL_GROUP_SHIFT_LEFT_DP = 45f
+private const val DECIBEL_NUMBER_SHIFT_RIGHT_DP = 6f
 
 /** uncalibrated approximation, tuned so typical room noise lands somewhere believable */
 private const val DECIBEL_DISPLAY_OFFSET = 100f
 
 private fun formatDecibels(dbfs: Float): String =
     (dbfs + DECIBEL_DISPLAY_OFFSET).roundToInt().coerceAtLeast(0).toString()
+
+private const val METER_MIN_DB = 30f
+private const val METER_MAX_DB = 120f
+private const val METER_PEAK_DB = 80f
+private const val METER_SEGMENT_COUNT = 24
+private const val METER_PEAK_INDEX = 16
+private val METER_BAR_WIDTH_DP = 5f
+private val METER_BAR_GAP_DP = 7f
+private val METER_BASE_HEIGHT_DP = 17f
+private val METER_MEDIUM_HEIGHT_DP = 20f
+private val METER_PEAK_HEIGHT_DP = 26f
+private val METER_BAR_SHAPE = RoundedCornerShape(percent = 50)
+
+// a bar fills once the reading passes its far edge, so the peak bar's own edge must sit at 80dB
+private const val METER_PEAK_FILL_STEP = METER_PEAK_INDEX + 1
+
+// two-segment scale so the tallest bar (index 16) finishes filling exactly at 80dB within the 30-120 range
+private fun meterIndexForDb(db: Float): Float = if (db <= METER_PEAK_DB) {
+    (db - METER_MIN_DB) / (METER_PEAK_DB - METER_MIN_DB) * METER_PEAK_FILL_STEP
+} else {
+    METER_PEAK_FILL_STEP + (db - METER_PEAK_DB) / (METER_MAX_DB - METER_PEAK_DB) * (METER_SEGMENT_COUNT - METER_PEAK_FILL_STEP)
+}
+
+/** segmented level meter below the decibel readout; the middle bars stand tallest and segments fill in as the level rises */
+@Composable
+private fun DecibelLevelMeter(valueDb: Float?, modifier: Modifier = Modifier) {
+    val filledCount = valueDb?.let { meterIndexForDb(it).toInt() }?.coerceIn(0, METER_SEGMENT_COUNT) ?: 0
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(n(METER_BAR_GAP_DP), Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        repeat(METER_SEGMENT_COUNT) { index ->
+            val filled = index < filledCount
+            val heightDp = when (abs(index - METER_PEAK_INDEX)) {
+                0 -> METER_PEAK_HEIGHT_DP
+                1 -> METER_MEDIUM_HEIGHT_DP
+                else -> METER_BASE_HEIGHT_DP
+            }
+            Box(
+                modifier = Modifier
+                    .width(n(METER_BAR_WIDTH_DP))
+                    .height(n(heightDp))
+                    .then(
+                        if (filled) Modifier.background(White, METER_BAR_SHAPE)
+                        else Modifier.border(width = n(1.5f), color = White, shape = METER_BAR_SHAPE),
+                    ),
+            )
+        }
+    }
+}
 
 /** bottom bar matching nourish's settings / view logs / search layout; side slots are icon placeholders */
 @Composable
