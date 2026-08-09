@@ -1,0 +1,22 @@
+# Spectrum
+
+A real-time spectrum analyzer for the Light Phone III. Reads the mic and shows what frequencies are actually in the room, laid out like a parametric EQ curve.
+
+## Features
+
+* Live spectrum across the audible range (20 Hz - 20 kHz) on a log frequency axis
+* Peak frequency reading with nearest musical note and cents offset
+* Hold the display to freeze a reading
+
+## Installing on Light Phone III
+
+* Highly recommend using [Obtainium](https://github.com/ImranR98/Obtainium) to ensure you receive future updates automatically. Add the repo URL, make sure you're able to install apps from unknown sources, and you're all set.
+* Alternatively, download the latest APK from the Releases tab.
+
+## Support
+
+If any of my tools have been useful to you, I'd love to hear from you! Feel free to reach out [here](mailto:zacksimpson24@gmail.com). Another way to support is to [consider sponsoring](https://github.com/sponsors/zacksimpson). Either way, it means a lot!
+
+## Credits
+
+* [The Light Phone](https://www.thelightphone.com) - for building a phone worth making apps for
