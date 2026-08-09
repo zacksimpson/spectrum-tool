@@ -2,13 +2,15 @@
 
 A real-time spectrum analyzer and decibel meter for the Light Phone III. Reads the mic and shows what frequencies are in the room, laid out like a parametric EQ curve.
 
+![Spectrum hero image](assets/screenshots/spectrum.png)
+
 ## Features
 
 * Live spectrum across the audible range (20 Hz - 20 kHz) on a log frequency axis
-* Peak frequency reading with nearest musical note and cents offset
+* Peak frequency reading, with nearest musical note and cents offset
 * Drag along the curve to read the frequency at any point
 * Slide your finger up or down while dragging to adjust scrubbing speed
-* Play a sine tone matching the selected frequency (speaker icon)
+* Play a sine tone to match the selected frequency (speaker icon)
 * Decibel meter for a simple loudness reading (mic icon) 
 * Freeze the current reading at any time (HOLD button)
 
@@ -26,4 +28,4 @@ If any of my tools have been useful to you, I'd love to hear from you! Feel free
 
 ## Credits
 
-* [The Light Phone](https://www.thelightphone.com) - for building a phone worth making apps for
+* [The Light Phone](https://www.thelightphone.com) - for building a phone worth making tools for
