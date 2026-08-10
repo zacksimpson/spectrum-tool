@@ -15,13 +15,13 @@ A real-time spectrum analyzer and decibel meter for the Light Phone III. Reads t
 * Freeze the current reading at any time (HOLD button)
 
 ## Installing on Light Phone III
-
-* Highly recommend using [Obtainium](https://github.com/ImranR98/Obtainium) to ensure you receive future updates automatically. Add the repo URL, make sure you're able to install apps from unknown sources, and you're all set.
+* This release is not built with the official Light SDK. (Waiting for more microphone-related permissions to be exposed upstream.) When that time comes, I will refactor to support the SDK directly!
+* In the meantime, I recommend using [Obtainium](https://github.com/ImranR98/Obtainium) to ensure you receive future updates automatically. Add the repo URL, make sure you're able to install apps from unknown sources, and you're all set.
 * Alternatively, download the latest APK from the Releases tab.
-
+---
 > [!WARNING]
 > I built Spectrum as a general reference tool, so perfect accuracy is not guaranteed. This should go without saying, but please don't use it for hearing tests, medical purposes, or to handle high-stakes audio work. Use certified tools for those things!
-
+---
 ## Support
 
 If any of my tools have been useful to you, I'd love to hear from you! Feel free to reach out [here](mailto:zacksimpson24@gmail.com). Another way to support is to [consider sponsoring](https://github.com/sponsors/zacksimpson). Either way, it means a lot!
