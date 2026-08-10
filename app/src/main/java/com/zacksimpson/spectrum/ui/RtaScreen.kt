@@ -242,7 +242,7 @@ private val DecibelDisplayStyle = TextStyle(
     fontSize = 125.sp,
 )
 private const val DECIBEL_NUMBER_WIDTH_DP = 230f
-private const val DECIBEL_GROUP_SHIFT_LEFT_DP = 45f
+private const val DECIBEL_GROUP_SHIFT_LEFT_DP = 38f
 private const val DECIBEL_NUMBER_SHIFT_RIGHT_DP = 6f
 
 /** uncalibrated approximation, tuned so typical room noise lands somewhere believable */
