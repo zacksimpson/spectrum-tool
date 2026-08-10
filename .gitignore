@@ -6,6 +6,7 @@ app/build/
 *.aab
 *.jks
 *.keystore
+keystore.properties
 
 # IDE
 .idea/
