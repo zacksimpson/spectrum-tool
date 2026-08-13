@@ -1,6 +1,6 @@
 # Spectrum
 
-A real-time spectrum analyzer and decibel meter for the Light Phone III. Reads the mic and shows what frequencies are in the room, laid out like a parametric EQ curve.
+A real-time audio spectrum analyzer and decibel meter for the Light Phone III. Measures tone frequency and loudness. Reads the mic and lays out the frequencies in the room like a parametric EQ.
 
 ![Spectrum hero image](assets/screenshots/spectrum.png)
 
@@ -20,7 +20,7 @@ A real-time spectrum analyzer and decibel meter for the Light Phone III. Reads t
 * Alternatively, download the latest APK from the Releases tab.
 ---
 > [!WARNING]
-> I built Spectrum as a general reference tool, so perfect accuracy is not guaranteed. This should go without saying, but please don't use it for hearing tests, medical purposes, or to handle high-stakes audio work. Use certified tools for those things!
+> I built Spectrum as a general reference tool, so perfect accuracy is not guaranteed. This should go without saying, but please don't depend on this tool for hearing tests, medical purposes, or high-stakes audio engineering work. Use professional gear for those things!
 ---
 ## Support
 
