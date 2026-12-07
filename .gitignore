@@ -1,7 +1,7 @@
 # Gradle / Android build output
-/build/
-app/build/
+build/
 .gradle/
+.kotlin/
 *.apk
 *.aab
 *.jks

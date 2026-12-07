@@ -1,0 +1,10 @@
+[tool]
+id = "com.zacksimpson.spectrum"
+label = "Spectrum"
+versionCode = 3
+versionName = "1.1.0"
+orientation = "portrait"
+permissions = ["android.permission.RECORD_AUDIO"]
+# server package on real lp3 hardware
+# for the local emulator instead, use "com.thelightphone.sdk.emulator"
+serverPackage = "com.lightos"
