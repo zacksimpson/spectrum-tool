@@ -22,10 +22,10 @@ import com.thelightphone.sdk.ui.LightThemeTokens
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-private const val DECIBEL_NUMBER_SP = 125f
+private const val DECIBEL_NUMBER_SP = 130f
 private const val DECIBEL_UNIT_SP = 36f
 private const val DECIBEL_NUMBER_WIDTH_DP = 230f
-private const val DECIBEL_GROUP_SHIFT_LEFT_DP = 54f
+private const val DECIBEL_GROUP_SHIFT_LEFT_DP = 41f
 private const val DECIBEL_NUMBER_SHIFT_RIGHT_DP = 6f
 
 /** uncalibrated approximation, tuned so typical room noise lands somewhere believable */
