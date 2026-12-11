@@ -65,7 +65,23 @@ class SpectrumScreen(private val sealedActivity: SealedLightActivity) :
         val toneEnabled by viewModel.toneEnabled.collectAsState()
         val showDecibelMeter by viewModel.showDecibelMeter.collectAsState()
         val decibelsFullScale by viewModel.decibelsFullScale.collectAsState()
+        val permissionChecked by viewModel.permissionChecked.collectAsState()
+        val micPrompt by viewModel.micPrompt.collectAsState()
         var cursorFraction by remember { mutableStateOf<Float?>(null) }
+
+        // open Light's permission screen on its own, once, instead of our own page first
+        LaunchedEffect(permissionChecked, state, micPrompt) {
+            if (permissionChecked && state == SpectrumState.PermissionRequired && micPrompt == MicPrompt.Pending) {
+                val launcher = permissionLauncher
+                if (launcher != null) {
+                    viewModel.onMicPromptLaunched()
+                    launcher.launch()
+                } else {
+                    viewModel.onMicPromptSkipped()
+                }
+            }
+        }
+        val showAllowPage = micPrompt == MicPrompt.Finished
 
         val tone = remember { SineTone() }
         DisposableEffect(Unit) { onDispose { tone.stop() } }
@@ -113,11 +129,13 @@ class SpectrumScreen(private val sealedActivity: SealedLightActivity) :
                         contentAlignment = Alignment.Center,
                     ) {
                         when (state) {
-                            SpectrumState.PermissionRequired -> LightText(
-                                "MICROPHONE ACCESS REQUIRED",
-                                LightTextVariant.Copy,
-                                align = TextAlign.Center,
-                            )
+                            SpectrumState.PermissionRequired -> if (showAllowPage) {
+                                LightText(
+                                    "MICROPHONE ACCESS REQUIRED",
+                                    LightTextVariant.Copy,
+                                    align = TextAlign.Center,
+                                )
+                            }
 
                             SpectrumState.Live, SpectrumState.Held -> Column(
                                 Modifier.fillMaxWidth().fillMaxHeight(CHART_HEIGHT_FRACTION),
@@ -135,9 +153,11 @@ class SpectrumScreen(private val sealedActivity: SealedLightActivity) :
 
                     LightBottomBar(
                         items = when (state) {
-                            SpectrumState.PermissionRequired -> listOf(
-                                LightBarButton.Text("ALLOW", onClick = { permissionLauncher?.launch() }),
-                            )
+                            SpectrumState.PermissionRequired -> if (showAllowPage) {
+                                listOf(LightBarButton.Text("ALLOW", onClick = { permissionLauncher?.launch() }))
+                            } else {
+                                emptyList()
+                            }
 
                             SpectrumState.Live, SpectrumState.Held -> listOf(
                                 LightBarButton.LightIcon(LightIcons.MICROPHONE, viewModel::toggleDecibelMeter),

@@ -26,6 +26,13 @@ enum class SpectrumState {
     Held,
 }
 
+/** Light's permission screen opens on its own once; our own allow page only follows a denial */
+enum class MicPrompt {
+    Pending,
+    Launched,
+    Finished,
+}
+
 class SpectrumViewModel(audio: LightAudio) : LightViewModel<Unit>() {
     val screenState = MutableStateFlow(SpectrumState.PermissionRequired)
     val bands = MutableStateFlow(FloatArray(BAND_COUNT))
@@ -34,6 +41,8 @@ class SpectrumViewModel(audio: LightAudio) : LightViewModel<Unit>() {
     val toneEnabled = MutableStateFlow(false)
     val decibelsFullScale = MutableStateFlow<Float?>(null)
     val showDecibelMeter = MutableStateFlow(false)
+    val permissionChecked = MutableStateFlow(false)
+    val micPrompt = MutableStateFlow(MicPrompt.Pending)
 
     private val sampleRate = audio.capabilities.sampleRate.takeIf { it > 0 } ?: DEFAULT_SAMPLE_RATE
     private val analyzer = SpectrumAnalyzer(fftSize = FFT_SIZE, bandCount = BAND_COUNT)
@@ -93,6 +102,15 @@ class SpectrumViewModel(audio: LightAudio) : LightViewModel<Unit>() {
         }
     }
 
+    fun onMicPromptLaunched() {
+        micPrompt.value = MicPrompt.Launched
+    }
+
+    /** nothing could be launched, so fall back to the manual allow page */
+    fun onMicPromptSkipped() {
+        micPrompt.value = MicPrompt.Finished
+    }
+
     override fun onCleared() {
         stopListening()
         super.onCleared()
@@ -102,6 +120,9 @@ class SpectrumViewModel(audio: LightAudio) : LightViewModel<Unit>() {
         val granted = checkPermission(Manifest.permission.RECORD_AUDIO).asKotlinResult
             .map { it.permissionResult == LightServiceMethod.GetPermission.Result.Granted }
             .getOrDefault(false)
+        permissionChecked.value = true
+        // back from Light's permission screen (or already granted), no more auto prompting
+        if (granted || micPrompt.value == MicPrompt.Launched) micPrompt.value = MicPrompt.Finished
         when {
             !granted -> {
                 stopListening()
