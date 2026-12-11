@@ -61,6 +61,13 @@ class SpectrumViewModel(audio: LightAudio) : LightViewModel<Unit>() {
         stopListening()
     }
 
+    /** the sdk reports backgrounding here, not through onScreenHide, so release the mic */
+    override fun onAppPause() {
+        pausedForTonePreview = false
+        captureJob?.cancel()
+        captureJob = null
+    }
+
     /** freezes the display on the last reading; tap again to resume */
     fun toggleHold() {
         when (screenState.value) {
@@ -135,6 +142,7 @@ class SpectrumViewModel(audio: LightAudio) : LightViewModel<Unit>() {
     }
 
     private fun startListening() {
+        captureJob?.cancel()
         error.value = null
         screenState.value = SpectrumState.Live
         analyzer.reset()
