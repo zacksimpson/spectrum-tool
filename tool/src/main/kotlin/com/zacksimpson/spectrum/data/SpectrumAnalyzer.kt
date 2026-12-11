@@ -110,14 +110,14 @@ class SpectrumAnalyzer(
     }
 }
 
-/** display range shared with the ui: the curve's x-axis runs 20 hz - 20 khz */
+/** display range shared with the ui: the chart's x-axis runs 20 hz - 20 khz */
 const val MIN_FREQUENCY = 20.0
 const val MAX_FREQUENCY = 20_000.0
 
-/** inverse of the curve's x-axis mapping: the frequency at horizontal [fraction] (0..1) */
+/** inverse of the chart's x-axis mapping: the frequency at horizontal [fraction] (0..1) */
 fun frequencyAtFraction(fraction: Double): Float = exponentialFrequency(MIN_FREQUENCY, MAX_FREQUENCY, fraction).toFloat()
 
-/** forward mapping: the horizontal fraction (0..1) where [frequencyHz] falls on the curve */
+/** forward mapping: the horizontal fraction (0..1) where [frequencyHz] falls on the chart */
 fun fractionAtFrequency(frequencyHz: Double): Float =
     (ln(frequencyHz / MIN_FREQUENCY) / ln(MAX_FREQUENCY / MIN_FREQUENCY)).toFloat()
 
